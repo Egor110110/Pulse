@@ -1,5 +1,5 @@
 # Pulse 🌸
-
+Очередное чудо вайпкода кому надо качайте хах)
 Музыкальный виджет для нижней панели задач Windows 11. Шесть полосок реагируют на системный звук, а по клику на трек плавно раскрывается плеер.
 
 **[Скачать Pulse для Windows (ZIP)](https://github.com/Egor110110/Pulse/raw/refs/heads/main/Pulse-Windows.zip)** · C# · WPF · .NET Framework 4.8

@@ -15,9 +15,11 @@ jobs:
       - name: Publish the two Windows builds
         run: |
           set -eu
-          gh api -H "Accept: application/vnd.github.raw+json" "repos/$GH_REPO/contents/Pulse-Windows.zip?ref=fea38f9099c2266f356054a7cb4487b67d57243b" > Pulse-Windows.zip
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/Egor110110/Pulse/fea38f9099c2266f356054a7cb4487b67d57243b/Pulse-Windows.zip -o Pulse-Windows.zip
+          echo "cf060f9c74707b5f444011d520e7062ae15b4123c24f07a7bf9ba0504cb4cace  Pulse-Windows.zip" | sha256sum -c -
           unzip -t Pulse-Windows.zip
           gh release create v1 Pulse-Windows.zip --target fea38f9099c2266f356054a7cb4487b67d57243b --title "Pulse v1" --latest=false --notes "Первая версия для Windows 11. Плеер на панели задач, визуализация музыки, ЦП и ОЗУ."
-          gh api -H "Accept: application/vnd.github.raw+json" "repos/$GH_REPO/contents/Pulse-Windows.zip?ref=0965ceca04e81f8557e24b065dc59c0ecdbff5b6" > Pulse-Windows.zip
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/Egor110110/Pulse/0965ceca04e81f8557e24b065dc59c0ecdbff5b6/Pulse-Windows.zip -o Pulse-Windows.zip
+          echo "3b9fd834e1f676fb1f155f76d2f069fc6e083636419cc921e3cea2f5b03c2264  Pulse-Windows.zip" | sha256sum -c -
           unzip -t Pulse-Windows.zip
           gh release create v2 Pulse-Windows.zip --target 0965ceca04e81f8557e24b065dc59c0ecdbff5b6 --title "Pulse v2" --latest=true --notes "Синхронный текст песен, цвет по обложке, настройки визуализатора, таймер сна, закрепление окна и автозапуск. Для установки распакуйте Pulse-Windows.zip и запустите Pulse.exe."

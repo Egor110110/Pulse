@@ -16,7 +16,7 @@ try {
     Copy-Item deps/n/lib/net35/NAudio.dll,NAudio-LICENSE.txt bin -Force
     $f="$env:windir\Microsoft.NET\Framework64\v4.0.30319"
     $sdk='deps\sdk\ref\netstandard2.0'
-    $refs=@('System.Windows.Forms','System.Drawing','System.Xaml') | ForEach-Object {"/r:$_.dll"}
+    $refs=@('System.Windows.Forms','System.Drawing','System.Xaml','System.Management','System.Web.Extensions','System.Core','System.Xml') | ForEach-Object {"/r:$_.dll"}
     $refs+=@('System.Runtime.WindowsRuntime.UI.Xaml','WPF\PresentationCore','WPF\PresentationFramework','WPF\WindowsBase','System.Runtime.WindowsRuntime','System.Runtime.InteropServices.WindowsRuntime') | ForEach-Object {"/r:$f\$_.dll"}
     $refs+=@('Windows','Windows.Foundation.UniversalApiContract','Windows.Foundation.FoundationContract') | ForEach-Object {"/r:$sdk\$_.winmd"}
     $runtime=Get-ChildItem "$env:windir\Microsoft.NET\assembly\GAC_MSIL\System.Runtime" -Recurse -Filter System.Runtime.dll | Select-Object -First 1
@@ -24,3 +24,4 @@ try {
     if ($LASTEXITCODE) { throw 'Compilation failed' }
     Compress-Archive bin\Pulse.exe,bin\NAudio.dll,bin\NAudio-LICENSE.txt Pulse-Windows.zip -Force
 } finally { Pop-Location }
+
